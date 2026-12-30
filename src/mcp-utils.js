@@ -12,8 +12,7 @@ export function makeError(error) {
   const message = redactSecretText(error instanceof Error ? error.message : String(error));
   return {
     isError: true,
-    content: [{ type: 'text', text: `Error: ${message}` }],
-    structuredContent: { error: message }
+    content: [{ type: 'text', text: `Error: ${message}` }]
   };
 }
 

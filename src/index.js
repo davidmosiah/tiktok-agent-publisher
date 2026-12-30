@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { readFileSync } from 'node:fs';
 import cors from 'cors';
 import express from 'express';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
@@ -14,7 +15,7 @@ import { buildAgentManifest, buildConnectionStatus, buildPrivacyAudit, formatMar
 import { SupabaseStorageUploader } from './storage/supabase-storage.js';
 
 const SERVER_NAME = 'tiktok-agent-publisher';
-const SERVER_VERSION = '0.1.0';
+const SERVER_VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 const ResponseFormatSchema = z.enum(['json', 'markdown']).default('json');
 
 function createAdapter(cfg) {
